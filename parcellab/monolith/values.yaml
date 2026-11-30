@@ -353,7 +353,7 @@ config: {}
 # Create a secret whose attributes will be loaded to the container as
 # environment variables using the external-secrets project and an already
 # configured secret store reference
-# See https://external-secrets.io/latest/spec/#external-secrets.io/v1beta1.ExternalSecretSpec
+# See https://external-secrets.io/latest/spec/#external-secrets.io/v1.ExternalSecretSpec
 externalSecret: {}
   # dataFrom:
   #   - extract:

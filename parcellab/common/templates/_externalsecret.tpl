@@ -18,7 +18,7 @@
   (dict "target" $targetSpec "secretStoreRef" $secretStoreRefSpec)
   (default .Values.externalSecret .externalSecret)
 }}
-apiVersion: external-secrets.io/v1beta1
+apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
   name: {{ $name }}
