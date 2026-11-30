@@ -54,18 +54,10 @@ envoy:
   gateway:
     namespace: envoy-gateway
     name: gateway-api
-  referenceGrant:
-    from:
-      - group: gateway.networking.k8s.io
-        kind: HTTPRoute
-      - group: gateway.networking.k8s.io
-        kind: GRPCRoute
-      - group: gateway.networking.k8s.io
-        kind: SecurityPolicy
-    to:
-      - group: gateway.networking.k8s.io
-        kind: Gateway
-        name: gateway-api
+  # Off by default. Routes do not need a ReferenceGrant to attach to the Gateway: the
+  # listeners' allowedRoutes decide that. Set from and to only when objects in this namespace
+  # refer to a Service or Secret in envoy.gateway.namespace, where the grant is rendered.
+  referenceGrant: {}
   # backendTrafficPolicy:
   #   # Global policy for all HTTPRoutes and GRPCRoutes. If a route defines its own
   #   # backendTrafficPolicy, that route is excluded from the global policy.
