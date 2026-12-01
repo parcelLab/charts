@@ -4014,6 +4014,18 @@ entries:
     version: 0.0.1
   microservice:
   - apiVersion: v2
+    created: "2026-12-01T10:33:17.260119593Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: '*'
+    description: Simple microservice
+    digest: 0dae1e2d78def3fe60a241772890d9dcd3b615cb3987d662b82075277282cc84
+    name: microservice
+    urls:
+    - https://github.com/parcelLab/charts/releases/download/microservice-0.6.6/microservice-0.6.6.tgz
+    version: 0.6.6
+  - apiVersion: v2
     created: "2026-12-01T08:29:35.698994988Z"
     dependencies:
     - name: common
@@ -6182,6 +6194,22 @@ entries:
     urls:
     - https://github.com/parcelLab/charts/releases/download/monolith-0.99.0/monolith-0.99.0.tgz
     version: 0.99.0
+  - apiVersion: v2
+    created: "2026-12-01T10:33:17.424588448Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: '*'
+    - condition: redis.enabled
+      name: redis
+      repository: https://charts.bitnami.com/bitnami
+      version: 22.0.7
+    description: Application that may define multiple services and cronjobs
+    digest: aac25bf727cea5b1a2ba9375f4109eb2c625cb4e2502bc8e6920884fd9a7001b
+    name: monolith
+    urls:
+    - https://github.com/parcelLab/charts/releases/download/monolith-0.6.6/monolith-0.6.6.tgz
+    version: 0.6.6
   - apiVersion: v2
     created: "2026-12-01T08:29:35.902707941Z"
     dependencies:
@@ -10215,4 +10243,4 @@ entries:
     urls:
     - https://github.com/parcelLab/charts/releases/download/worker-group-0.0.1/worker-group-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-01T08:53:57.548111093Z"
+generated: "2026-12-01T10:33:17.42517699Z"
