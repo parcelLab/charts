@@ -315,6 +315,18 @@ entries:
     version: 0.0.1
   common:
   - apiVersion: v2
+    created: "2026-12-01T08:53:56.883392782Z"
+    description: A Helm chart library for parcelLab charts
+    digest: 579ad4e18c011dc2cb4fe6cc700e0d9e9061318eb85f080e8b91b765b12d84ef
+    maintainers:
+    - email: engineering@parcellab.com
+      name: parcelLab
+    name: common
+    type: library
+    urls:
+    - https://github.com/parcelLab/charts/releases/download/common-1.3.15/common-1.3.15.tgz
+    version: 1.3.15
+  - apiVersion: v2
     created: "2026-11-27T05:49:07.743497612Z"
     description: A Helm chart library for parcelLab charts
     digest: 5db798a74df6ade655d2bb2487f2837509e072a831bf65a06f1850d850ef962d
@@ -2007,6 +2019,18 @@ entries:
     - https://github.com/parcelLab/charts/releases/download/common-0.0.1/common-0.0.1.tgz
     version: 0.0.1
   cronjob:
+  - apiVersion: v2
+    created: "2026-12-01T08:53:57.031976469Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: '*'
+    description: Single cron job
+    digest: 71d3b1b8a1d10ca34c440821d04933be88f74734c80c14fbadbbfa9c39e60707
+    name: cronjob
+    urls:
+    - https://github.com/parcelLab/charts/releases/download/cronjob-0.6.3/cronjob-0.6.3.tgz
+    version: 0.6.3
   - apiVersion: v2
     created: "2026-11-27T05:49:08.014337427Z"
     dependencies:
@@ -8884,6 +8908,18 @@ entries:
     version: 0.0.1
   worker-group:
   - apiVersion: v2
+    created: "2026-12-01T08:53:57.54681672Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: '*'
+    description: Set of workers that do not expose a service
+    digest: 15175e4a483dabc424e1c66093cebb576ccb7fd34cb4a4fd89a78cbe5fb7272e
+    name: worker-group
+    urls:
+    - https://github.com/parcelLab/charts/releases/download/worker-group-0.3.8/worker-group-0.3.8.tgz
+    version: 0.3.8
+  - apiVersion: v2
     created: "2026-08-18T11:31:56.469026829Z"
     dependencies:
     - name: common
@@ -10179,4 +10215,4 @@ entries:
     urls:
     - https://github.com/parcelLab/charts/releases/download/worker-group-0.0.1/worker-group-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-01T08:29:35.903236364Z"
+generated: "2026-12-01T08:53:57.548111093Z"
