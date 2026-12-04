@@ -44,16 +44,17 @@ needs.
 
 ## Installing the Chart
 
-Add the `parcellab` charts repo:
+Log in to the ECR registry the charts are published to:
 
 ```sh
-helm repo add parcellab https://charts.parcellab.dev
+aws ecr get-login-password --region eu-central-1 | \
+  helm registry login --username AWS --password-stdin 212550490986.dkr.ecr.eu-central-1.amazonaws.com
 ```
 
 Install the chart:
 
 ```bash
-helm install --name my-monolith-name parcellab/monolith
+helm install my-monolith-name oci://212550490986.dkr.ecr.eu-central-1.amazonaws.com/charts/monolith --version <version>
 ```
 
 ## Uninstalling the Chart
