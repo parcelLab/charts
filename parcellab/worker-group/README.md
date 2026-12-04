@@ -72,5 +72,5 @@ You can update the chart values and trigger a pod reload.
 If the configmap changes, it will automatically retrieve the new values.
 
 ```bash
-helm upgrade -f values.yaml my-worker-group-name parcellab/worker-group
+helm upgrade -f values.yaml my-worker-group-name oci://212550490986.dkr.ecr.eu-central-1.amazonaws.com/charts/worker-group --version <version>
 ```

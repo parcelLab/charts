@@ -40,7 +40,7 @@ helm install <release-name> oci://212550490986.dkr.ecr.eu-central-1.amazonaws.co
 To uninstall the chart:
 
 ```sh
-helm delete <chart-name>
+helm uninstall <release-name>
 ```
 
 ## Development

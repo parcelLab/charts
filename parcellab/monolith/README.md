@@ -74,5 +74,5 @@ You can update the chart values and trigger a pod reload.
 If the configmap changes, it will automatically retrieve the new values.
 
 ```bash
-helm upgrade -f values.yaml my-monolith-name parcellab/monolith
+helm upgrade -f values.yaml my-monolith-name oci://212550490986.dkr.ecr.eu-central-1.amazonaws.com/charts/monolith --version <version>
 ```
