@@ -10,29 +10,42 @@ on Kubernetes using Helm.
 [Helm](https://helm.sh) must be installed to use the charts. Please refer to
 Helm's [documentation](https://helm.sh/docs) to get started.
 
-Once Helm has been set up correctly, add the repo as follows:
+The charts are published as OCI artifacts to ECR, under
+`oci://212550490986.dkr.ecr.eu-central-1.amazonaws.com/charts`. Pulling them needs an ECR login:
 
 ```sh
-helm repo add parcellab https://charts.parcellab.dev
+aws ecr get-login-password --region eu-central-1 | \
+  helm registry login --username AWS --password-stdin 212550490986.dkr.ecr.eu-central-1.amazonaws.com
 ```
 
-If you had already added this repo earlier, run `helm repo update` to retrieve
-the latest versions of the packages. You can then run `helm search repo parcellab` to see the charts.
+To use a chart as a dependency, reference it in your `Chart.yaml`:
 
-To install the `chart-name` chart:
+```yaml
+dependencies:
+  - name: <chart-name>
+    version: <version>
+    repository: oci://212550490986.dkr.ecr.eu-central-1.amazonaws.com/charts
+```
+
+`helm dependency update` then pulls it from ECR. OCI registries have no index, so
+`helm search repo` does not work. List the versions with
+`aws ecr describe-images --region eu-central-1 --repository-name charts/<chart-name>`.
+
+To install the `chart-name` chart directly:
 
 ```sh
-helm install <chart-name> parcellab/<chart-name>
+helm install <release-name> oci://212550490986.dkr.ecr.eu-central-1.amazonaws.com/charts/<chart-name> --version <version>
 ```
 
 To uninstall the chart:
 
 ```sh
-helm delete <chart-name>
+helm uninstall <release-name>
 ```
 
 ## Development
 
-The helm charts are automatically packaged and pushed via Github actions to
-the `gh-pages` as described in the [Helm Guide](https://helm.sh/docs/topics/chart_repository/#github-pages-example)
+On every merge to `main`, the Release workflow packages each chart version that
+is not in ECR yet and pushes it to `oci://212550490986.dkr.ecr.eu-central-1.amazonaws.com/charts`.
+It also still pushes to `gh-pages` as described in the [Helm Guide](https://helm.sh/docs/topics/chart_repository/#github-pages-example)
 with the [Chart Releaser Action](https://helm.sh/docs/howto/chart_releaser_action/).

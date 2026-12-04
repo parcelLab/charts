@@ -44,16 +44,17 @@ needs.
 
 ## Installing the Chart
 
-Add the `parcellab` charts repo:
+Log in to the ECR registry the charts are published to:
 
 ```sh
-helm repo add parcellab https://charts.parcellab.dev
+aws ecr get-login-password --region eu-central-1 | \
+  helm registry login --username AWS --password-stdin 212550490986.dkr.ecr.eu-central-1.amazonaws.com
 ```
 
 Install the chart:
 
 ```bash
-helm install --name my-microservice-name parcellab/microservice
+helm install my-microservice-name oci://212550490986.dkr.ecr.eu-central-1.amazonaws.com/charts/microservice --version <version>
 ```
 
 ## Uninstalling the Chart
@@ -73,5 +74,5 @@ You can update the chart values and trigger a pod reload.
 If the configmap changes, it will automatically retrieve the new values.
 
 ```bash
-helm upgrade -f values.yaml my-microservice-name parcellab/microservice
+helm upgrade -f values.yaml my-microservice-name oci://212550490986.dkr.ecr.eu-central-1.amazonaws.com/charts/microservice --version <version>
 ```
