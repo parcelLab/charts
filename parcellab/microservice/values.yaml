@@ -223,6 +223,11 @@ externalSecret: {}
 argoRollout:
   enabled: false
 
+  # Extra annotations on the Rollout object itself (not its pods), e.g. for Reloader:
+  # annotations:
+  #   secret.reloader.stakater.com/reload: my-app
+  annotations: {}
+
   # Argo Rollouts Notifications Configuration
   # This section allows you to configure notifications for various Argo Rollouts events by specifying triggers.
   # Each trigger  corresponds to a specific event in the rollout or analysis process, and you can define actions

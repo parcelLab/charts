@@ -46,10 +46,13 @@ metadata:
   name: {{ $name | default (include "common.fullname" .) }}
   labels:
     {{- include "common.labels" $componentValues | nindent 4 }}
-  {{- if $argoRollout.notifications }}
+  {{- if or $argoRollout.notifications $argoRollout.annotations }}
   annotations:
-    {{- with $argoRollout.notifications.triggers }}
-    {{- range . }}
+    {{- with $argoRollout.annotations }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+    {{- with $argoRollout.notifications }}
+    {{- range .triggers }}
     notifications.argoproj.io/subscribe.{{ .name }}.slack: {{ join ";" .channels }}
     {{- end }}
     {{- end }}
